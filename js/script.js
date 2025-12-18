@@ -1,8 +1,8 @@
-const guessedLettersList = document.querySelector(".guessed-letters");
+const guessedLettersElement = document.querySelector(".guessed-letters");
 const guessButton = document.querySelector(".guess");
 const letterInput = document.querySelector(".letter");
 const wordInProgress = document.querySelector(".word-in-progress");
-const remaningGuessesElement = document.querySelector(".remaining");
+const remainingGuessesElement = document.querySelector(".remaining");
 const remainingGuessesSpan = document.querySelector(".remaining span");
 const message = document.querySelector(".message");
 const playAgainButton = document.querySelector(".play-again");
@@ -121,7 +121,7 @@ const checkIfWin = function () {
 };
 
 const startOver = function () {
-  guessLettersButton.classList.add("hide");
+  guessButton.classList.add("hide");
   remainingGuessesElement.classList.add("hide");
   guessedLettersElement.classList.add("hide");
   playAgainButton.classList.remove("hide");
@@ -129,14 +129,14 @@ const startOver = function () {
 
 playAgainButton.addEventListener("click", function () {
   message.classList.remove("win");
-  guessedLetters = [];
+  guessedLetters.length = 0;
   remainingGuesses = 8;
   remainingGuessesSpan.innerText = `${remainingGuesses} guesses`;
   guessedLettersElement.innerHTML = "";
   message.innerText = "";
   getWord();
 
-  guessLettersButton.classList.remove("hide");
+  guessButton.classList.remove("hide");
   playAgainButton.classList.add("hide");
   remainingGuessesElement.classList.remove("hide");
   guessedLettersElement.classList.remove("hide");
